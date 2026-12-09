@@ -1,4 +1,4 @@
-package cl.duoc.concesionaria;
+package cl.duoc.concesionaria.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
