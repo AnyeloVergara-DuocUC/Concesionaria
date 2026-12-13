@@ -12,7 +12,7 @@
             xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="cl.duoc.concesionaria.controller.MainController">
 
-    <!-- Menú lateral a la izquierda -->
+
     <left>
         <VBox minWidth="220" prefWidth="220" spacing="12"
               style="-fx-background-color: #f4f4f4; -fx-border-color: #dcdcdc; -fx-border-width: 0 1 0 0;">
@@ -33,7 +33,7 @@
         </VBox>
     </left>
 
-    <!-- Área central dinámica -->
+
     <center>
         <StackPane fx:id="contenedorCentral">
             <VBox alignment="CENTER" spacing="16">
