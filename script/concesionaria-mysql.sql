@@ -62,3 +62,7 @@ CREATE TABLE vehiculo (
 INSERT INTO tipo_vehiculo (id_tipo, descripcion) VALUES (1, 'VehiculoNuevo');
 INSERT INTO tipo_vehiculo (id_tipo, descripcion) VALUES (2, 'VehiculoUsado');
 
+INSERT INTO sucursal (codigo_sucursal, nombre, direccion, telefono) VALUES
+('SUC-01', 'Casa Matriz', 'Av. Vicuña Mackenna 4860, Macul', '223540100'),
+('SUC-02', 'Sucursal Norte', 'Av. Américo Vespucio 1501, Huechuraba', '223540200'),
+('SUC-03', 'Sucursal Sur', 'Gran Avenida 7890, La Cisterna', '223540300');
