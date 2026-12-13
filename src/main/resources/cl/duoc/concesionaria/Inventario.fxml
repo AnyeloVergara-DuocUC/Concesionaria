@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="420.0" prefWidth="694.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+   <children>
+      <Label layoutX="14.0" layoutY="14.0" text="Inventario">
+         <font>
+            <Font name="Arial Black" size="18.0" />
+         </font>
+      </Label>
+      <TableView layoutX="11.0" layoutY="100.0" prefHeight="238.0" prefWidth="650.0">
+        <columns>
+          <TableColumn prefWidth="75.0" text="ID" />
+          <TableColumn prefWidth="75.0" text="Patente" />
+            <TableColumn prefWidth="75.0" text="Marca" />
+            <TableColumn prefWidth="75.0" text="Modelo" />
+            <TableColumn prefWidth="112.33331298828125" text="Año de fabricación" />
+            <TableColumn prefWidth="92.0" text="Usado/Nuevo" />
+            <TableColumn prefWidth="48.0" text="Estado" />
+            <TableColumn prefWidth="96.0" text="Precio " />
+        </columns>
+      </TableView>
+      <TextField layoutX="11.0" layoutY="55.0" prefHeight="25.0" prefWidth="203.0" promptText="Buscar ID" />
+      <Button layoutX="228.0" layoutY="55.0" mnemonicParsing="false" text="Buscar" />
+      <Button layoutX="533.0" layoutY="360.0" mnemonicParsing="false" text="Eliminar" />
+      <Button layoutX="468.0" layoutY="360.0" mnemonicParsing="false" text="Editar" />
+      <Button layoutX="609.0" layoutY="360.0" mnemonicParsing="false" text="Volver" />
+   </children>
+</AnchorPane>
