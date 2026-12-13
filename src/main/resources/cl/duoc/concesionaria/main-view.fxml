@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="rootPane" prefHeight="650" prefWidth="1120" style="-fx-font-size: 13px;"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.concesionaria.controller.MainController">
+
+    <!-- Menú lateral a la izquierda -->
+    <left>
+        <VBox minWidth="220" prefWidth="220" spacing="12"
+              style="-fx-background-color: #f4f4f4; -fx-border-color: #dcdcdc; -fx-border-width: 0 1 0 0;">
+            <padding>
+                <Insets bottom="24" left="16" right="16" top="24"/>
+            </padding>
+
+            <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Concesionaria&#10;Automotriz"/>
+            <Separator/>
+
+            <Button maxWidth="Infinity" onAction="#onInicio" prefHeight="40" text="Inicio"/>
+            <Button maxWidth="Infinity" onAction="#onRegistro" prefHeight="40" text="Registrar o editar"/>
+            <Button maxWidth="Infinity" onAction="#onInventario" prefHeight="40" text="Inventario"/>
+            <Button maxWidth="Infinity" onAction="#onVenta" prefHeight="40" text="Venta"/>
+
+            <VBox VBox.vgrow="ALWAYS"/>
+            <Separator/>
+        </VBox>
+    </left>
+
+    <!-- Área central dinámica -->
+    <center>
+        <StackPane fx:id="contenedorCentral">
+            <VBox alignment="CENTER" spacing="16">
+                <padding>
+                    <Insets bottom="24" left="24" right="24" top="24"/>
+                </padding>
+                <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="Concesionaria Automotriz"/>
+                <Label style="-fx-text-fill: #555555; -fx-font-size: 14px;"
+                       text="Seleccione una opción del menú lateral izquierdo para comenzar."/>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>
