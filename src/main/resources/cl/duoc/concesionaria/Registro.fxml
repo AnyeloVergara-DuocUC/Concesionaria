@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
+   <children>
+      <VBox layoutX="14.0" layoutY="42.0" prefHeight="172.0" prefWidth="237.0">
+         <children>
+            <Label text="ID" />
+            <TextField prefHeight="4.0" prefWidth="209.0" />
+            <Label text="Marca" />
+            <TextField />
+            <Label text="Año" />
+            <TextField />
+            <Label text="Sucursal" />
+            <TextField />
+         </children>
+      </VBox>
+      <VBox layoutX="272.0" layoutY="42.0" prefHeight="172.0" prefWidth="313.0">
+         <children>
+            <Label prefHeight="28.0" prefWidth="52.0" text="Patente" />
+            <TextField />
+            <Label text="Modelo" />
+            <TextField />
+            <Label text="Precio base" />
+            <TextField />
+            <Label text="Tipo de vehículo" />
+            <ChoiceBox prefWidth="150.0" /> 
+         </children>
+      </VBox>
+      <Label layoutX="14.0" layoutY="227.0" text="Datos de vehiculo nuevo">
+         <font>
+            <Font name="Arial Black" size="13.0" />
+         </font>
+      </Label>
+      <CheckBox layoutX="14.0" layoutY="264.0" mnemonicParsing="false" text="Garantia extendida">
+         <font>
+            <Font name="Arial Narrow" size="12.0" />
+         </font>
+      </CheckBox>
+      <TextField layoutX="14.0" layoutY="289.0" prefHeight="25.0" prefWidth="76.0" />
+      <Label layoutX="146.0" layoutY="271.0" text="Motor" />
+      <ChoiceBox layoutX="146.0" layoutY="289.0" prefHeight="25.0" prefWidth="97.0" />
+      <Label layoutX="272.0" layoutY="228.0" text="Datos de vehiculo usado">
+         <font>
+            <Font name="Arial Black" size="13.0" />
+         </font>
+      </Label>
+      <Label layoutX="272.0" layoutY="272.0" text="Kilometraje">
+         <font>
+            <Font name="Arial Narrow" size="12.0" />
+         </font>
+      </Label>
+      <TextField layoutX="272.0" layoutY="289.0" prefHeight="25.0" prefWidth="122.0" />
+      <CheckBox layoutX="429.0" layoutY="293.0" mnemonicParsing="false" text="Certificado único dueño" />
+      <Label layoutX="14.0" layoutY="14.0" text="Registro">
+         <font>
+            <Font name="Arial Black" size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="14.0" layoutY="347.0" />
+   </children>
+</AnchorPane>
