@@ -1,65 +1,122 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
-   <children>
-      <VBox layoutX="14.0" layoutY="42.0" prefHeight="172.0" prefWidth="237.0">
-         <children>
-            <Label text="ID" />
-            <TextField prefHeight="4.0" prefWidth="209.0" />
-            <Label text="Marca" />
-            <TextField />
-            <Label text="Año" />
-            <TextField />
-            <Label text="Sucursal" />
-            <TextField />
-         </children>
-      </VBox>
-      <VBox layoutX="272.0" layoutY="42.0" prefHeight="172.0" prefWidth="313.0">
-         <children>
-            <Label prefHeight="28.0" prefWidth="52.0" text="Patente" />
-            <TextField />
-            <Label text="Modelo" />
-            <TextField />
-            <Label text="Precio base" />
-            <TextField />
-            <Label text="Tipo de vehículo" />
-            <ChoiceBox prefWidth="150.0" /> 
-         </children>
-      </VBox>
-      <Label layoutX="14.0" layoutY="227.0" text="Datos de vehiculo nuevo">
-         <font>
-            <Font name="Arial Black" size="13.0" />
-         </font>
-      </Label>
-      <CheckBox layoutX="14.0" layoutY="264.0" mnemonicParsing="false" text="Garantia extendida">
-         <font>
-            <Font name="Arial Narrow" size="12.0" />
-         </font>
-      </CheckBox>
-      <TextField layoutX="14.0" layoutY="289.0" prefHeight="25.0" prefWidth="76.0" />
-      <Label layoutX="146.0" layoutY="271.0" text="Motor" />
-      <ChoiceBox layoutX="146.0" layoutY="289.0" prefHeight="25.0" prefWidth="97.0" />
-      <Label layoutX="272.0" layoutY="228.0" text="Datos de vehiculo usado">
-         <font>
-            <Font name="Arial Black" size="13.0" />
-         </font>
-      </Label>
-      <Label layoutX="272.0" layoutY="272.0" text="Kilometraje">
-         <font>
-            <Font name="Arial Narrow" size="12.0" />
-         </font>
-      </Label>
-      <TextField layoutX="272.0" layoutY="289.0" prefHeight="25.0" prefWidth="122.0" />
-      <CheckBox layoutX="429.0" layoutY="293.0" mnemonicParsing="false" text="Certificado único dueño" />
-      <Label layoutX="14.0" layoutY="14.0" text="Registro">
-         <font>
-            <Font name="Arial Black" size="18.0" />
-         </font>
-      </Label>
-      <Label layoutX="14.0" layoutY="347.0" />
-   </children>
-</AnchorPane>
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.concesionaria.controller.RegistroController"
+            fitToWidth="true" style="-fx-background-color: transparent; -fx-font-size: 13px;">
+    <content>
+        <VBox spacing="16">
+            <padding>
+                <Insets top="20" right="24" bottom="20" left="24"/>
+            </padding>
+
+            <Label text="Registro" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="24" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                    <Label text="ID"/>
+                    <TextField fx:id="txtId" editable="false" promptText="Autogenerado"
+                               style="-fx-background-color: #eeeeee;"/>
+                </VBox>
+                <VBox spacing="4" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <Label text="Patente"/>
+                    <TextField fx:id="txtPatente" promptText="Ej: GHTR-45"/>
+                </VBox>
+
+                <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="0">
+                    <Label text="Marca"/>
+                    <ComboBox fx:id="cbMarca" promptText="Seleccione marca" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="4" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <Label text="Modelo"/>
+                    <TextField fx:id="txtModelo" promptText="Ej: Corolla"/>
+                </VBox>
+
+                <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="0">
+                    <Label text="Año"/>
+                    <TextField fx:id="txtAnio" promptText="2000 - 2026"/>
+                </VBox>
+                <VBox spacing="4" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                    <Label text="Precio base"/>
+                    <TextField fx:id="txtPrecioBase" promptText="1.000.000 - 10.000.000"/>
+                </VBox>
+
+                <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="0">
+                    <Label text="Sucursal"/>
+                    <ComboBox fx:id="cbSucursal" promptText="Seleccione sucursal" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="4" GridPane.rowIndex="3" GridPane.columnIndex="1">
+                    <Label text="Tipo de vehículo"/>
+                    <ComboBox fx:id="cbTipo" promptText="Seleccione tipo" maxWidth="Infinity"/>
+                </VBox>
+            </GridPane>
+
+            <Separator/>
+
+            <GridPane hgap="24" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <VBox spacing="10" GridPane.rowIndex="0" GridPane.columnIndex="0">
+                    <Label text="Datos de vehículo nuevo" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                    <HBox spacing="16" alignment="BOTTOM_LEFT">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Garantía extendida (años)"/>
+                            <TextField fx:id="txtGarantia" promptText="1 a 5"/>
+                        </VBox>
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Motor"/>
+                            <ComboBox fx:id="cbMotor" promptText="Seleccione" maxWidth="Infinity"/>
+                        </VBox>
+                    </HBox>
+                    <CheckBox fx:id="chkSeguro" text="Seguro primer año"/>
+                </VBox>
+
+                <VBox spacing="10" GridPane.rowIndex="0" GridPane.columnIndex="1">
+                    <Label text="Datos de vehículo usado" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                    <HBox spacing="16" alignment="BOTTOM_LEFT">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Kilometraje"/>
+                            <TextField fx:id="txtKilometraje" promptText="100 - 100.000"/>
+                        </VBox>
+                        <VBox alignment="BOTTOM_LEFT">
+                            <padding>
+                                <Insets bottom="5"/>
+                            </padding>
+                            <CheckBox fx:id="chkUnicoDueno" text="Certificado único dueño"/>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </GridPane>
+
+            <Separator/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button fx:id="btnGuardar" text="Guardar" defaultButton="true" prefWidth="110" onAction="#onGuardar"/>
+                <Button text="Limpiar" prefWidth="110" onAction="#onLimpiar"/>
+                <Button text="Volver" prefWidth="110" onAction="#onVolver"/>
+            </HBox>
+
+            <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+        </VBox>
+    </content>
+</ScrollPane>
