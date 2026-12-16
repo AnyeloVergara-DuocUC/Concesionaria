@@ -1,11 +1,13 @@
 package cl.duoc.concesionaria.controller;
 
+import cl.duoc.concesionaria.App;
+import cl.duoc.concesionaria.model.Vehiculo;
 import javafx.fxml.FXML;
-import javafx.geometry.Pos;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
+
+import java.io.IOException;
 
 public class MainController {
 
@@ -30,25 +32,36 @@ public class MainController {
 
     @FXML
     public void onRegistro() {
-        mostrarVistaTemporal("Registrar o editar vehículo");
+        RegistroController registro = cargarVista("Registro.fxml");
+        registro.setMainController(this);
     }
 
     @FXML
     public void onInventario() {
-        mostrarVistaTemporal("Inventario de vehículos");
+        InventarioController inventario = cargarVista("Inventario.fxml");
+        inventario.setMainController(this);
     }
 
     @FXML
     public void onVenta() {
-        mostrarVistaTemporal("Venta de vehículo");
+        VentasController ventas = cargarVista("Ventas.fxml");
+        ventas.setMainController(this);
     }
 
-    private void mostrarVistaTemporal(String titulo) {
-        VBox box = new VBox(10);
-        box.setAlignment(Pos.CENTER);
-        Label lbl = new Label("Sección: " + titulo);
-        lbl.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
-        box.getChildren().add(lbl);
-        contenedorCentral.getChildren().setAll(box);
+    public void editarVehiculo(Vehiculo vehiculo) {
+        RegistroController registro = cargarVista("Registro.fxml");
+        registro.setMainController(this);
+        registro.cargarParaEditar(vehiculo);
+    }
+
+    private <T> T cargarVista(String archivo) {
+        try {
+            FXMLLoader loader = new FXMLLoader(App.class.getResource(archivo));
+            Node vista = loader.load();
+            contenedorCentral.getChildren().setAll(vista);
+            return loader.getController();
+        } catch (IOException e) {
+            throw new IllegalStateException("No se pudo cargar la vista " + archivo, e);
+        }
     }
 }
