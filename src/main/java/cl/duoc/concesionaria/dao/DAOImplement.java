@@ -19,8 +19,6 @@ import java.util.List;
 
 public class DAOImplement implements DAO {
 
-    // AQUI VAN TODAS LAS FUNCIONES SQL
-
     private static final String SQL_SELECT_ALL = "SELECT * FROM vehiculo ORDER BY id";
 
     private static final String SQL_SELECT_SUCURSALES =
@@ -43,10 +41,7 @@ public class DAOImplement implements DAO {
 
     @Override
     public List<Vehiculo> obtenerTodos() throws PersistenciaException {
-
         List<Vehiculo> vehiculos = new ArrayList<>();
-
-        // Primero se leen las sucursales, para asignarle a cada vehículo la suya
         List<Sucursal> sucursales = obtenerSucursales();
 
         try (Connection con = ConexionBD.getConnection();
@@ -54,11 +49,8 @@ public class DAOImplement implements DAO {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-
-                // Crear el objeto
                 Vehiculo vehiculo;
 
-                // DATOS DE LA SUPERCLASE
                 int id = rs.getInt("id");
                 String patente = rs.getString("patente");
                 String marca = rs.getString("marca");
@@ -67,14 +59,10 @@ public class DAOImplement implements DAO {
                 int precioBase = rs.getInt("precio_base");
                 String estado = rs.getString("estado");
 
-                // La fila solo trae el código; con él se busca la sucursal en la lista
                 Sucursal sucursal = buscarSucursal(sucursales, rs.getString("codigo_sucursal"));
-
-                // Con el id_tipo sabemos qué datos de la subclase hay que leer
                 int tipo = rs.getInt("id_tipo");
 
                 if (tipo == 1) {
-                    // Vehículo nuevo
                     int garantia = rs.getInt("garantia_extendida");
                     String motor = rs.getString("tipo_motor");
                     boolean seguro = rs.getBoolean("incluye_seguro");
@@ -82,7 +70,6 @@ public class DAOImplement implements DAO {
                     vehiculo = new VehiculoNuevo(patente, marca, modelo, anio, precioBase,
                             estado, sucursal, garantia, motor, seguro);
                 } else {
-                    // Vehículo usado
                     int kilometraje = rs.getInt("kilometraje");
                     boolean unicoDueno = rs.getBoolean("certificado_unico_dueno");
 
@@ -90,10 +77,7 @@ public class DAOImplement implements DAO {
                             estado, sucursal, kilometraje, unicoDueno);
                 }
 
-                // SET DE LA ID
                 vehiculo.setId(id);
-
-                // GUARDAR TODO
                 vehiculos.add(vehiculo);
             }
 
@@ -103,33 +87,33 @@ public class DAOImplement implements DAO {
 
         return vehiculos;
     }
-    //METODO PARA INSERTAR NU8EVO VEHICULO
+
     @Override
     public void insertar(Vehiculo vehiculo) throws PersistenciaException {
         String sql = (vehiculo instanceof VehiculoNuevo) ? SQL_INSERT_NUEVO : SQL_INSERT_USADO;
 
-        try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (Connection con = ConexionBD.getConnection()) {
+            validarReglasCapacidad(con, vehiculo, true);
 
-            asignarDatosComunes(ps, vehiculo);
+            try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                asignarDatosComunes(ps, vehiculo);
 
-            if (vehiculo instanceof VehiculoNuevo) {
-                VehiculoNuevo nuevo = (VehiculoNuevo) vehiculo;
-                ps.setInt(8, nuevo.getGarantiaExtendida());
-                ps.setString(9, nuevo.getTipoMotor());
-                ps.setBoolean(10, nuevo.isIncluyeSeguro());
-            } else {
-                VehiculoUsado usado = (VehiculoUsado) vehiculo;
-                ps.setInt(8, usado.getKilometraje());
-                ps.setBoolean(9, usado.isCertificadoUnicoDueno());
-            }
+                if (vehiculo instanceof VehiculoNuevo nuevo) {
+                    ps.setInt(8, nuevo.getGarantiaExtendida());
+                    ps.setString(9, nuevo.getTipoMotor());
+                    ps.setBoolean(10, nuevo.isIncluyeSeguro());
+                } else {
+                    VehiculoUsado usado = (VehiculoUsado) vehiculo;
+                    ps.setInt(8, usado.getKilometraje());
+                    ps.setBoolean(9, usado.isCertificadoUnicoDueno());
+                }
 
-            ps.executeUpdate();
+                ps.executeUpdate();
 
-            // Recuperar el ID autogenerado y asignarlo al objeto
-            try (ResultSet rsKeys = ps.getGeneratedKeys()) {
-                if (rsKeys.next()) {
-                    vehiculo.setId(rsKeys.getInt(1));
+                try (ResultSet rsKeys = ps.getGeneratedKeys()) {
+                    if (rsKeys.next()) {
+                        vehiculo.setId(rsKeys.getInt(1));
+                    }
                 }
             }
         } catch (SQLIntegrityConstraintViolationException e) {
@@ -139,37 +123,37 @@ public class DAOImplement implements DAO {
             throw new PersistenciaException("Error al insertar el vehículo: " + e.getMessage(), e);
         }
     }
-    //METODO ACTUALIZAR
+
     @Override
     public void actualizar(Vehiculo vehiculo) throws PersistenciaException {
-        try (Connection con = ConexionBD.getConnection();
-             PreparedStatement ps = con.prepareStatement(SQL_UPDATE)) {
+        try (Connection con = ConexionBD.getConnection()) {
+            validarReglasCapacidad(con, vehiculo, false);
 
-            asignarDatosComunes(ps, vehiculo);
+            try (PreparedStatement ps = con.prepareStatement(SQL_UPDATE)) {
+                asignarDatosComunes(ps, vehiculo);
 
-            if (vehiculo instanceof VehiculoNuevo) {
-                VehiculoNuevo nuevo = (VehiculoNuevo) vehiculo;
-                ps.setInt(8, nuevo.getGarantiaExtendida());
-                ps.setString(9, nuevo.getTipoMotor());
-                ps.setBoolean(10, nuevo.isIncluyeSeguro());
-                ps.setNull(11, Types.INTEGER); // queda en null la ser de vehiculo usado
-                ps.setNull(12, Types.BOOLEAN); // queda en null la ser de vehiculo usado
-            } else {
-                VehiculoUsado usado = (VehiculoUsado) vehiculo;
-                ps.setNull(8, Types.INTEGER);  // queda en null al ser de vehiculo nuevo
-                ps.setNull(9, Types.VARCHAR);  // queda en null al ser de vehiculo nuevo
-                ps.setNull(10, Types.BOOLEAN); // queda en null al ser de vehiculo nuevo
-                ps.setInt(11, usado.getKilometraje());
-                ps.setBoolean(12, usado.isCertificadoUnicoDueno());
+                if (vehiculo instanceof VehiculoNuevo nuevo) {
+                    ps.setInt(8, nuevo.getGarantiaExtendida());
+                    ps.setString(9, nuevo.getTipoMotor());
+                    ps.setBoolean(10, nuevo.isIncluyeSeguro());
+                    ps.setNull(11, Types.INTEGER);
+                    ps.setNull(12, Types.BOOLEAN);
+                } else {
+                    VehiculoUsado usado = (VehiculoUsado) vehiculo;
+                    ps.setNull(8, Types.INTEGER);
+                    ps.setNull(9, Types.VARCHAR);
+                    ps.setNull(10, Types.BOOLEAN);
+                    ps.setInt(11, usado.getKilometraje());
+                    ps.setBoolean(12, usado.isCertificadoUnicoDueno());
+                }
+
+                ps.setInt(13, vehiculo.getId());
+
+                if (ps.executeUpdate() == 0) {
+                    throw new PersistenciaException("Error al actualizar el vehículo: no existe el ID "
+                            + vehiculo.getId() + ".");
+                }
             }
-
-            ps.setInt(13, vehiculo.getId());
-
-            if (ps.executeUpdate() == 0) {
-                throw new PersistenciaException("Error al actualizar el vehículo: no existe el ID "
-                        + vehiculo.getId() + ".");
-            }
-
         } catch (SQLIntegrityConstraintViolationException e) {
             throw new PersistenciaException("Error al actualizar el vehículo: la patente "
                     + vehiculo.getPatente() + " ya existe.", e);
@@ -217,7 +201,38 @@ public class DAOImplement implements DAO {
         return sucursales;
     }
 
-    // BUSCA EN LA LISTA POR EL CODIGO DE LA SUCURSAL
+    private void validarReglasCapacidad(Connection con, Vehiculo v, boolean esNuevo) throws SQLException, PersistenciaException {
+        int idExcluir = esNuevo ? -1 : v.getId();
+
+        String sqlR2 = "SELECT COUNT(*) FROM vehiculo WHERE codigo_sucursal = ? AND id <> ?";
+        try (PreparedStatement ps = con.prepareStatement(sqlR2)) {
+            ps.setString(1, v.getSucursal().getCodigoSucursal());
+            ps.setInt(2, idExcluir);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next() && rs.getInt(1) >= 10) {
+                    throw new PersistenciaException("La sucursal " + v.getSucursal().getNombre() + " ya alcanzó el máximo de 10 vehículos.");
+                }
+            }
+        }
+
+        if (!"Entregado".equalsIgnoreCase(v.getEstado())) {
+            int idTipo = (v instanceof VehiculoNuevo) ? 1 : 2;
+            int limite = (idTipo == 1) ? 15 : 20;
+            String tipoNombre = (idTipo == 1) ? "VehiculoNuevo" : "VehiculoUsado";
+
+            String sqlR3 = "SELECT COUNT(*) FROM vehiculo WHERE id_tipo = ? AND estado <> 'Entregado' AND id <> ?";
+            try (PreparedStatement ps = con.prepareStatement(sqlR3)) {
+                ps.setInt(1, idTipo);
+                ps.setInt(2, idExcluir);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next() && rs.getInt(1) >= limite) {
+                        throw new PersistenciaException("Se alcanzó el máximo de " + limite + " unidades activas para " + tipoNombre + ".");
+                    }
+                }
+            }
+        }
+    }
+
     private Sucursal buscarSucursal(List<Sucursal> sucursales, String codigo) throws PersistenciaException {
         for (Sucursal s : sucursales) {
             if (s.getCodigoSucursal().equals(codigo)) {
@@ -227,7 +242,6 @@ public class DAOImplement implements DAO {
         throw new PersistenciaException("No se encontró la sucursal " + codigo + ".");
     }
 
-    // Los 7 datos que comparten nuevos y usados (posiciones 1 a 7 de la consulta)
     private void asignarDatosComunes(PreparedStatement ps, Vehiculo v) throws SQLException {
         ps.setString(1, v.getPatente());
         ps.setString(2, v.getMarca());

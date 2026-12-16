@@ -12,7 +12,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("main-view.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 720, 480);
-        stage.setTitle("Hello!");
+        stage.setTitle("Concesionaria Automotriz");
         stage.setScene(scene);
         stage.show();
     }
